@@ -12,7 +12,7 @@ from app.models.project import (
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlmodel import Session, select
 
-router = APIRouter(prefix="/projects", tags=["projects"])
+router = APIRouter(prefix="/projects", tags=["Projects"])
 
 
 @router.post("/", status_code=status.HTTP_201_CREATED)

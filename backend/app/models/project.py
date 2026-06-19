@@ -21,7 +21,7 @@ class ProjectBase(SQLModel):
 class Project(ProjectBase, table=True):
     __tablename__ = "projects"
 
-    id: UUID = Field(default_factory=uuid4, primary_key=True, index=True)
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
     status: ProjectStatus = Field(default=ProjectStatus.active)
 
     created_at: datetime = Field(

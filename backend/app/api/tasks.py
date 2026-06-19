@@ -4,7 +4,7 @@ from datetime import datetime
 from uuid import UUID
 
 from app.core.database import get_session
-from app.models.tasks import (
+from app.models.task import (
     Task,
     TaskCreate,
     TaskRead,
