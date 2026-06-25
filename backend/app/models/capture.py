@@ -11,6 +11,13 @@ class CaptureStatus(str, Enum):
     processed = "processed"
     archived = "archived"
 
+class CaptureSource(str, Enum):
+    dashboard = "dashboard"
+    whatsapp = "whatsapp"
+    email = "email"
+    discord = "discord"
+    manual = "manual"
+
 
 class CaptureBase(SQLModel):
     content: str
@@ -20,10 +27,11 @@ class Capture(CaptureBase, table=True):
     __tablename__ = "captures"
 
     id: UUID = Field(default_factory=uuid4, primary_key=True)
-    source: str
+    source: CaptureSource = Field(default=CaptureSource.manual)
     status: CaptureStatus = Field(default=CaptureStatus.inbox)
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     processed_at: datetime | None = None
+
 
 
 class CaptureCreate(CaptureBase):

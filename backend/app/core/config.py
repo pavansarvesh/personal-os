@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     ENVIRONMENT: str = "development"
-
+    GEMINI_API_KEY: str | None = None
     DB_USER: str
     DB_PASSWORD: str
     DB_HOST: str
@@ -30,4 +30,3 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
-

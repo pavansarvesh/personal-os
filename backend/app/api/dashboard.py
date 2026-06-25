@@ -3,6 +3,8 @@ from datetime import UTC, datetime
 from app.core.database import get_session
 from app.models.capture import Capture, CaptureRead, CaptureStatus
 from app.models.task import Task, TaskRead, TaskStatus
+from app.models.dashboard import NextAction
+from app.services.prioritization import calculate_score
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 from sqlmodel import Session, select
@@ -16,9 +18,11 @@ class DashboardResponse(BaseModel):
     overdue: int
     inbox_count: int
 
-    critical: list[TaskRead]
-    important: list[TaskRead]
-    inbox: list[CaptureRead]
+    critical: list
+    important: list
+    inbox: list
+
+    next_actions: list[NextAction]
 
 
 @router.get("/", response_model=DashboardResponse)
@@ -33,9 +37,14 @@ def get_dashboard(session: Session = Depends(get_session)):
         microsecond=0,
     )
 
-    active_tasks = len(
-        session.exec(select(Task).where(Task.status == TaskStatus.active)).all()
-    )
+    active_task_objects = session.exec(
+        select(Task).where(
+            Task.status == TaskStatus.active
+        )
+    ).all()
+
+    active_tasks = len(active_task_objects)
+
 
     completed_today = len(
         session.exec(select(Task).where(Task.completed_at >= start_of_today)).all()
@@ -71,6 +80,20 @@ def get_dashboard(session: Session = Depends(get_session)):
         )
     ).all()
 
+    ranked_tasks = sorted(
+        active_task_objects,
+        key=calculate_score,
+        reverse=True,
+    )
+    next_actions = [
+        NextAction(
+            task_id=str(task.id),
+            title=task.title,
+            score=calculate_score(task),
+        )
+        for task in ranked_tasks[:5]
+    ]
+
     return DashboardResponse(
         active_tasks=active_tasks,
         completed_today=completed_today,
@@ -79,4 +102,5 @@ def get_dashboard(session: Session = Depends(get_session)):
         critical=critical,
         important=important,
         inbox=inbox_items,
+        next_actions=next_actions,
     )

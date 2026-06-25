@@ -58,6 +58,11 @@ def update_project(
             status_code=404,
             detail="Project not found",
         )
+    if project.status == ProjectStatus.archived:
+        raise HTTPException(
+            status_code=400,
+            detail="Archived project cannot be modified"
+        )
     updates = projects_update.model_dump(exclude_unset=True)
 
     for key, value in updates.items():
