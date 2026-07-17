@@ -1,0 +1,12 @@
+packages:
+  - "connectors/*"
+
+allowBuilds:
+  '@whiskeysockets/baileys': true
+  esbuild: true
+  protobufjs: true
+
+onlyBuiltDependencies:
+  - esbuild
+  - protobufjs
+  - "@whiskeysockets/baileys"

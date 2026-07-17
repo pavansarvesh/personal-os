@@ -17,8 +17,12 @@ def receive_message(
     session: Session = Depends(get_session),
 ):
     capture = Capture(
-        source=f"{message.source}:{message.channel}",
+        source=message.source,
+        channel=message.channel,
+        channel_id=message.channel_id,
+        sender=message.sender,
         content=message.content,
+        source_timestamp=message.timestamp,
     )
 
     session.add(capture)
@@ -27,5 +31,11 @@ def receive_message(
 
     return {
         "status": "received",
-        "capture_id": capture.id,
+        "capture": {
+            "id": str(capture.id),
+            "source": capture.source,
+            "channel": capture.channel,
+            "sender": capture.sender,
+            "content": capture.content,
+        },
     }
