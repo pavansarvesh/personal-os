@@ -47,3 +47,5 @@ build/
 
 # Windows
 Thumbs.db
+
+.next

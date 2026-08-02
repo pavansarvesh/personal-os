@@ -3,7 +3,7 @@
 > An AI-powered personal operating system that captures information from multiple sources, understands it, prioritizes it, and turns it into actionable tasks and reminders.
 
 ---
-
+opencode -s ses_03d1b7317ffeLorV2Grbxs9mQO
 # Vision
 
 Personal OS is designed to become a centralized executive assistant that continuously collects information from external sources, extracts meaningful insights using AI, and maintains a live dashboard of everything that requires attention.
@@ -612,4 +612,3 @@ personalOS/
 | AI Extraction             | 🚧     |
 | Automatic Task Creation   | 🚧     |
 | Dashboard Intelligence    | 🚧     |
-

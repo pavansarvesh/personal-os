@@ -81,8 +81,6 @@ export async function createClient() {
 		logger: P({ level: "silent" }),
 	});
 
-
-
 	// sock.ev.process(async (events) => {
 	// 	console.log("========== EVENTS ==========");
 	// 	console.log(Object.keys(events));
@@ -116,6 +114,12 @@ export async function createClient() {
 
 		if (connection === "close") {
 			const statusCode = (lastDisconnect?.error as Boom)?.output?.statusCode;
+			// console.dir(lastDisconnect?.error, { depth: null });
+
+			// const boom = lastDisconnect?.error as Boom;
+
+			// console.log("Status:", boom?.output?.statusCode);
+			// console.dir(boom?.data, { depth: null });
 
 			if (statusCode !== DisconnectReason.loggedOut) {
 				console.log("🔄 Reconnecting...");
@@ -143,19 +147,19 @@ export async function createClient() {
 				}
 
 				if (!jid?.endsWith("@g.us")) {
-					console.log("❌ Not a group");
+					// console.log("❌ Not a group");
 					continue;
 				}
 
 				if (!shouldProcessGroup(jid)) {
-					console.log("❌ Group not monitored:", jid);
+					// console.log("❌ Group not monitored:", jid);
 					continue;
 				}
 
-				// if (msg.key.fromMe) {
-				// 	console.log("❌ From me");
-				// 	continue;
-				// }
+				if (msg.key.fromMe) {
+					console.log("❌ From me");
+					continue;
+				}
 
 				console.log("✅ Passed filters");
 

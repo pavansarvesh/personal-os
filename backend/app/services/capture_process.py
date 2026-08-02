@@ -1,7 +1,6 @@
-from sqlmodel import Session
-
 from app.models.capture import Capture, CaptureStatus
 from app.services.capture_analyzer import analyze_capture
+from sqlmodel import Session
 
 
 def process_capture(

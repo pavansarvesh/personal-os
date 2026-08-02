@@ -1,4 +1,7 @@
 **/node_modules
 **/.pnpm-store
+**/.next
+**/frontend/.next
+backend/.venv
 .git
 .DS_Store

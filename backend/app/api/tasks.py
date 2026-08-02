@@ -11,11 +11,9 @@ from app.models.task import (
     TaskStatus,
     TaskUpdate,
 )
-from app.models.task_event import (
-    TaskEvent,
-    EventTypes
-)
+from app.models.task_event import EventTypes
 from app.services.task_event import record_event
+from app.services.task_service import create_task
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlmodel import Session, select
 
@@ -24,25 +22,15 @@ router = APIRouter(prefix="/tasks", tags=["Tasks"])
 
 
 # ---ENDPOINTS---
-@router.post(
-    "/",
-    status_code=status.HTTP_201_CREATED,
-)
-def create_task(task: TaskCreate, session: Session = Depends(get_session)):
-    db_task = Task.model_validate(task)
 
-    session.add(db_task)
-    session.commit()
-    session.refresh(db_task)
 
-    record_event(
-        session=session,
-        task_id=db_task.id,
-        event_type=EventTypes.created,
-    )
+@router.post("/")
+def create_task_endpoint(
+    task: TaskCreate,
+    session: Session = Depends(get_session),
+):
+    return create_task(session, task)
 
-    session.commit()
-    return db_task
 
 @router.get("/")
 def get_all_tasks(session: Session = Depends(get_session)):
@@ -78,10 +66,7 @@ def update_task(
         )
 
     if task.status == TaskStatus.archived:
-        raise HTTPException(
-            status_code=400,
-            detail="Archived tasks cannot be modified"
-        )
+        raise HTTPException(status_code=400, detail="Archived tasks cannot be modified")
 
     updates = task_update.model_dump(exclude_unset=True)
 
@@ -91,7 +76,7 @@ def update_task(
 
     task.updated_at = datetime.utcnow()
 
-    if (old_status != TaskStatus.completed and task.status == TaskStatus.completed):
+    if old_status != TaskStatus.completed and task.status == TaskStatus.completed:
         task.completed_at = datetime.utcnow()
 
         record_event(
@@ -99,7 +84,6 @@ def update_task(
             task_id=task.id,
             event_type=EventTypes.completed,
         )
-
 
     session.add(task)
     session.commit()
