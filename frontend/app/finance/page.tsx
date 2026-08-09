@@ -1,17 +1,29 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { ArrowDownToLine, ArrowUpFromLine, Banknote, PiggyBank, TrendingDown, TrendingUp, Wallet } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import StatCard from '@/components/StatCard';
 import BentoCard from '@/components/BentoCard';
+import ChartSkeleton from '@/components/ChartSkeleton';
 import MonthSelector from '@/components/MonthSelector';
 import TransactionList from '@/components/TransactionList';
 import AccountsCard from '@/components/AccountsCard';
-import IncomeExpenseTrend from '@/components/charts/IncomeExpenseTrend';
-import CategorySpending from '@/components/charts/CategorySpending';
-import CashflowBars from '@/components/charts/CashflowBars';
 import { accounts, financeTrend, monthlyFinance } from '@/lib/finance-data';
+
+const IncomeExpenseTrend = dynamic(() => import('@/components/charts/IncomeExpenseTrend'), {
+  ssr: false,
+  loading: () => <ChartSkeleton />,
+});
+const CashflowBars = dynamic(() => import('@/components/charts/CashflowBars'), {
+  ssr: false,
+  loading: () => <ChartSkeleton />,
+});
+const CategorySpending = dynamic(() => import('@/components/charts/CategorySpending'), {
+  ssr: false,
+  loading: () => <ChartSkeleton />,
+});
 
 export default function FinancePage() {
   const [index, setIndex] = useState(monthlyFinance.length - 1);
@@ -50,7 +62,7 @@ export default function FinancePage() {
           delta="+5% vs avg"
           deltaTone="up"
           icon={<ArrowDownToLine size={17} strokeWidth={2.4} />}
-          accent="#34d399"
+          accent="#22C55E"
           hint="salary + freelance"
         />
         <StatCard
@@ -87,7 +99,7 @@ export default function FinancePage() {
           title="Income vs Expenses"
           subtitle="6-month cashflow trend"
           icon={<TrendingUp size={16} />}
-          accent="orange"
+          accent="violet"
           className="col-span-12 lg:col-span-7"
         >
           <IncomeExpenseTrend data={financeTrend} />
@@ -127,7 +139,7 @@ export default function FinancePage() {
           title="Recent Transactions"
           subtitle={`${month.transactions.length} entries in ${month.short}`}
           icon={<Banknote size={16} />}
-          accent="orange"
+          accent="violet"
           className="col-span-12"
         >
           <TransactionList transactions={month.transactions} />

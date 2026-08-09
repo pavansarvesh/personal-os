@@ -18,12 +18,12 @@ interface Props {
 
 export default function PriorityBreakdown({ data }: Props) {
   return (
-    <div className="h-52 w-full">
+    <div className="h-40 w-full sm:h-52">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
           data={data}
           layout="vertical"
-          margin={{ top: 4, right: 16, bottom: 0, left: 8 }}
+          margin={{ top: 4, right: 16, bottom: 0, left: 4 }}
         >
           <CartesianGrid
             strokeDasharray="3 3"

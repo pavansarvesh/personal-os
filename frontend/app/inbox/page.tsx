@@ -35,12 +35,12 @@ export default function InboxPage() {
         }
       />
 
-      <div className="mb-5 flex items-center gap-1 rounded-lg border border-white/5 bg-base-800 p-1 w-fit">
+      <div className="mb-5 flex w-full items-center gap-1 overflow-x-auto rounded-lg border border-white/5 bg-base-800 p-1 sm:w-fit">
         {filters.map((f) => (
           <button
             key={f.key}
             onClick={() => setFilter(f.key)}
-            className={`rounded-md px-3 py-1.5 text-xs font-medium capitalize transition-colors ${
+            className={`flex-1 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium capitalize transition-colors sm:flex-none ${
               filter === f.key
                 ? 'bg-accent/15 text-accent-bright'
                 : 'text-zinc-500 hover:text-zinc-300'

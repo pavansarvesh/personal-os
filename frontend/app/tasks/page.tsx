@@ -49,12 +49,12 @@ export default function TasksPage() {
       />
 
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1 rounded-lg border border-white/5 bg-base-800 p-1">
+        <div className="flex w-full items-center gap-1 overflow-x-auto rounded-lg border border-white/5 bg-base-800 p-1 sm:w-fit">
           {filters.map((f) => (
             <button
               key={f.key}
               onClick={() => setFilter(f.key)}
-              className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`flex-1 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors sm:flex-none ${
                 filter === f.key
                   ? 'bg-accent/15 text-accent-bright'
                   : 'text-zinc-500 hover:text-zinc-300'
@@ -62,13 +62,14 @@ export default function TasksPage() {
             >
               {f.label}
               <span className="font-tabular font-mono text-[10px] opacity-70">
+                {' '}
                 {counts[f.key]}
               </span>
             </button>
           ))}
         </div>
 
-        <div className="relative">
+        <div className="relative w-full sm:w-56">
           <Search
             size={14}
             className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-600"
@@ -77,7 +78,7 @@ export default function TasksPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search tasks..."
-            className="w-56 rounded-lg border border-white/5 bg-base-800 py-2 pl-9 pr-3 text-sm text-zinc-200 placeholder:text-zinc-600 focus:border-accent/40 focus:outline-none"
+            className="w-full rounded-lg border border-white/5 bg-base-800 py-2 pl-9 pr-3 text-sm text-zinc-200 placeholder:text-zinc-600 focus:border-accent/40 focus:outline-none"
           />
         </div>
       </div>

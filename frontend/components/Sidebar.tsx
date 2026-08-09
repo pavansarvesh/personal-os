@@ -3,31 +3,38 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
+  BarChart3,
+  Brain,
   Cpu,
+  Flag,
+  FolderKanban,
   Inbox,
   LayoutDashboard,
-  FolderKanban,
   CheckSquare,
   Settings,
+  Target,
   Wallet,
   Zap,
 } from 'lucide-react';
 
 const nav = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/inbox', label: 'Inbox', icon: Inbox },
   { href: '/tasks', label: 'Tasks', icon: CheckSquare },
   { href: '/projects', label: 'Projects', icon: FolderKanban },
+  { href: '/goals', label: 'Goals', icon: Target },
+  { href: '/inbox', label: 'Inbox', icon: Inbox },
   { href: '/finance', label: 'Finance', icon: Wallet },
+  { href: '/calendar', label: 'Calendar', icon: Flag },
+  { href: '/analytics', label: 'Analytics', icon: BarChart3 },
 ];
 
 export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col border-r border-white/5 bg-base-900/80 backdrop-blur-sm">
+    <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-white/[0.04] bg-base-950/80 backdrop-blur-md lg:flex">
       <Link href="/" className="flex items-center gap-3 px-5 py-6">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent/15 text-accent-bright shadow-glow">
+        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent/15 text-accent-bright shadow-glow">
           <Cpu size={18} strokeWidth={2.2} />
         </span>
         <div>
@@ -50,7 +57,7 @@ export default function Sidebar() {
             <Link
               key={href}
               href={href}
-              className={`group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+              className={`group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${
                 active
                   ? 'bg-accent/10 text-accent-bright'
                   : 'text-zinc-400 hover:bg-white/5 hover:text-zinc-100'
@@ -64,21 +71,10 @@ export default function Sidebar() {
             </Link>
           );
         })}
-
-        <p className="px-2 pb-2 pt-6 font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-600">
-          System
-        </p>
-        <Link
-          href="#"
-          className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-white/5 hover:text-zinc-100"
-        >
-          <Settings size={17} strokeWidth={2} />
-          Settings
-        </Link>
       </nav>
 
-      <div className="border-t border-white/5 p-4">
-        <div className="rounded-lg border border-white/5 bg-base-800 p-3">
+      <div className="border-t border-white/[0.04] p-4">
+        <div className="rounded-xl border border-white/[0.04] bg-white/[0.02] p-3">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500">
               AI Engine

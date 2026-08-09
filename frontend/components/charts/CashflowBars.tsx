@@ -18,9 +18,9 @@ interface Props {
 
 export default function CashflowBars({ data }: Props) {
   return (
-    <div className="h-52 w-full">
+    <div className="h-40 w-full sm:h-52">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 4, bottom: 0, left: -10 }}>
+        <BarChart data={data} margin={{ top: 8, right: 4, bottom: 0, left: -16 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
           <XAxis
             dataKey="label"
@@ -52,7 +52,7 @@ export default function CashflowBars({ data }: Props) {
           />
           <Bar dataKey="net" radius={[5, 5, 0, 0]} barSize={26}>
             {data.map((d) => (
-              <Cell key={d.label} fill={d.net >= 0 ? '#34d399' : '#ef4444'} />
+              <Cell key={d.label} fill={d.net >= 0 ? '#22C55E' : '#ef4444'} />
             ))}
           </Bar>
         </BarChart>

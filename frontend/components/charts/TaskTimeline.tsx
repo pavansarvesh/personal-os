@@ -17,17 +17,17 @@ interface Props {
 
 export default function TaskTimeline({ data }: Props) {
   return (
-    <div className="h-52 w-full">
+    <div className="h-40 w-full sm:h-52">
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 8, right: 4, bottom: 0, left: -22 }}>
+        <AreaChart data={data} margin={{ top: 8, right: 4, bottom: 0, left: -26 }}>
           <defs>
             <linearGradient id="createdFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#ff8c42" stopOpacity={0.35} />
-              <stop offset="100%" stopColor="#ff8c42" stopOpacity={0} />
+              <stop offset="0%" stopColor="#6C63FF" stopOpacity={0.35} />
+              <stop offset="100%" stopColor="#6C63FF" stopOpacity={0} />
             </linearGradient>
             <linearGradient id="completedFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#34d399" stopOpacity={0.3} />
-              <stop offset="100%" stopColor="#34d399" stopOpacity={0} />
+              <stop offset="0%" stopColor="#22C55E" stopOpacity={0.3} />
+              <stop offset="100%" stopColor="#22C55E" stopOpacity={0} />
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
@@ -61,7 +61,7 @@ export default function TaskTimeline({ data }: Props) {
             type="monotone"
             dataKey="created"
             name="Created"
-            stroke="#ff8c42"
+            stroke="#6C63FF"
             strokeWidth={2}
             fill="url(#createdFill)"
           />
@@ -69,7 +69,7 @@ export default function TaskTimeline({ data }: Props) {
             type="monotone"
             dataKey="completed"
             name="Completed"
-            stroke="#34d399"
+            stroke="#22C55E"
             strokeWidth={2}
             fill="url(#completedFill)"
           />

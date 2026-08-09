@@ -1,27 +1,24 @@
-# services/prioritization.py
-from datetime import datetime, UTC
+from datetime import UTC, datetime
 
 
 def calculate_score(task):
     score = 0
 
-    # manual priority (0-10)
-    score += task.priority * 20
+    # 1 = highest priority
+    score += (11 - task.priority) * 20
 
-    # due date pressure
     if task.due_date:
-        days_left = (task.due_date - datetime.now(UTC)).days
+        hours_left = (task.due_date - datetime.now(UTC)).total_seconds() / 3600
 
-        if days_left <= 0:
+        if hours_left <= 0:
             score += 100
-        elif days_left <= 1:
+        elif hours_left <= 24:
             score += 75
-        elif days_left <= 3:
+        elif hours_left <= 72:
             score += 50
-        elif days_left <= 7:
+        elif hours_left <= 168:
             score += 25
 
-    # user keeps postponing
-    score += task.times_postponed * 5
+    score += min(task.times_postponed, 10) * 5
 
     return score

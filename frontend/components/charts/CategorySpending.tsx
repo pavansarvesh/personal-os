@@ -13,7 +13,7 @@ interface Props {
 }
 
 const palette: Record<string, string> = {
-  Housing: '#ff8c42',
+  Housing: '#6C63FF',
   Groceries: '#f59e0b',
   Dining: '#fb923c',
   Transport: '#38bdf8',
@@ -27,8 +27,8 @@ export default function CategorySpending({ data }: Props) {
   const total = data.reduce((sum, d) => sum + d.value, 0);
 
   return (
-    <div className="flex h-52 items-center gap-4">
-      <div className="relative h-40 w-40 shrink-0">
+    <div className="flex flex-col items-center gap-5 sm:h-52 sm:flex-row sm:items-center sm:gap-4">
+      <div className="relative h-32 w-32 shrink-0 sm:h-40 sm:w-40">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
@@ -58,7 +58,7 @@ export default function CategorySpending({ data }: Props) {
           </PieChart>
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <span className="font-tabular font-mono text-2xl font-semibold text-zinc-50">
+          <span className="font-tabular font-mono text-xl font-semibold text-zinc-50 sm:text-2xl">
             ${(total / 1000).toFixed(1)}k
           </span>
           <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">

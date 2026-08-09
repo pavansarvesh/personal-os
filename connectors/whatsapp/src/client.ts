@@ -156,10 +156,10 @@ export async function createClient() {
 					continue;
 				}
 
-				if (msg.key.fromMe) {
-					console.log("❌ From me");
-					continue;
-				}
+				// if (msg.key.fromMe) {
+				// 	console.log("❌ From me");
+				// 	continue;
+				// }
 
 				console.log("✅ Passed filters");
 

@@ -1,13 +1,13 @@
-from pydantic import BaseModel
 from app.services.gemini_provider import GeminiProvider
+from pydantic import BaseModel
+
 
 class AIRecommendation(BaseModel):
-
     summary: str
     recommendations: list[str]
 
-class AIPrioritizer:
 
+class AIPrioritizer:
     def __init__(self):
         self.provider = GeminiProvider()
 

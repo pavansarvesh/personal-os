@@ -1,9 +1,9 @@
-from fastapi import APIRouter, Depends
-from sqlmodel import Session
-
 from app.core.database import get_session
 from app.models.capture import Capture
 from app.models.integration import IncomingMessage
+from app.services.capture_process import process_capture
+from fastapi import APIRouter, Depends
+from sqlmodel import Session
 
 router = APIRouter(
     prefix="/integrations/messages",
@@ -28,6 +28,12 @@ def receive_message(
     session.add(capture)
     session.commit()
     session.refresh(capture)
+
+    # Process the capture
+    process_capture(
+        session=session,
+        capture=capture,
+    )
 
     return {
         "status": "received",

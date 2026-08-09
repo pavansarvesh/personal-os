@@ -1,10 +1,16 @@
 'use client';
 
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { ArrowUpRight, Wallet } from 'lucide-react';
 import BentoCard from '@/components/BentoCard';
-import IncomeExpenseTrend from '@/components/charts/IncomeExpenseTrend';
+import ChartSkeleton from '@/components/ChartSkeleton';
 import { accounts, currentMonth, financeTrend } from '@/lib/finance-data';
+
+const IncomeExpenseTrend = dynamic(() => import('@/components/charts/IncomeExpenseTrend'), {
+  ssr: false,
+  loading: () => <ChartSkeleton />,
+});
 
 export default function FinanceOverview() {
   const total = accounts.reduce((sum, a) => sum + a.balance, 0);
@@ -14,7 +20,7 @@ export default function FinanceOverview() {
       title="Finance"
       subtitle={`${currentMonth.label} snapshot`}
       icon={<Wallet size={16} />}
-      accent="orange"
+      accent="violet"
       className="col-span-12"
       action={
         <Link
@@ -32,7 +38,7 @@ export default function FinanceOverview() {
             <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
               Balance
             </p>
-            <p className="mt-1 font-tabular font-mono text-xl font-semibold text-zinc-50">
+            <p className="mt-1 font-tabular font-mono text-lg font-semibold text-zinc-50 sm:text-xl">
               ${total.toLocaleString()}
             </p>
           </div>
@@ -40,7 +46,7 @@ export default function FinanceOverview() {
             <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
               Income
             </p>
-            <p className="mt-1 font-tabular font-mono text-xl font-semibold text-success-bright">
+            <p className="mt-1 font-tabular font-mono text-lg font-semibold text-success-bright sm:text-xl">
               +${currentMonth.income.toLocaleString()}
             </p>
           </div>
@@ -48,7 +54,7 @@ export default function FinanceOverview() {
             <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
               Expenses
             </p>
-            <p className="mt-1 font-tabular font-mono text-xl font-semibold text-red-400">
+            <p className="mt-1 font-tabular font-mono text-lg font-semibold text-red-400 sm:text-xl">
               -${currentMonth.expenses.toLocaleString()}
             </p>
           </div>

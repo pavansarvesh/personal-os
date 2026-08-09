@@ -2,7 +2,6 @@ from datetime import datetime
 from uuid import UUID
 
 from app.core.database import get_session
-from app.services.capture_process import process_capture
 from app.models.capture import (
     Capture,
     CaptureCreate,
@@ -10,6 +9,7 @@ from app.models.capture import (
     CaptureStatus,
     CaptureUpdate,
 )
+from app.services.capture_process import process_capture
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlmodel import Session, select
 
@@ -101,7 +101,8 @@ def delete_capture(id: UUID, session: Session = Depends(get_session)):
         "capture_id": id,
     }
 
-@router.post("/{id}/process",response_model=CaptureRead)
+
+@router.post("/{id}/process", response_model=CaptureRead)
 def process(id: UUID, session: Session = Depends(get_session)):
-    capture = get_capture(id,session)
-    return process_capture(session,capture)
+    capture = get_capture(id, session)
+    return process_capture(session, capture)

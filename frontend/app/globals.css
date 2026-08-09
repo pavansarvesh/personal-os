@@ -8,7 +8,7 @@
 
 @layer base {
   body {
-    @apply bg-base-900 text-zinc-200 antialiased;
+    @apply bg-base-950 font-sans text-zinc-200 antialiased;
   }
 
   ::-webkit-scrollbar {
@@ -31,8 +31,8 @@
 
 @layer utilities {
   .bg-grid {
-    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 24px 24px;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 28px 28px;
   }
 
   .font-tabular {
@@ -40,6 +40,6 @@
   }
 
   .text-glow {
-    text-shadow: 0 0 16px rgba(255, 140, 66, 0.45);
+    text-shadow: 0 0 16px rgba(108, 99, 255, 0.45);
   }
 }

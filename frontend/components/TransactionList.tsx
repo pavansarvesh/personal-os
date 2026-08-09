@@ -3,7 +3,7 @@ import type { FinanceTransaction } from '@/lib/types';
 import { relativeTime } from '@/lib/dates';
 
 const categoryColor: Record<string, string> = {
-  Housing: '#ff8c42',
+  Housing: '#6C63FF',
   Groceries: '#f59e0b',
   Dining: '#fb923c',
   Transport: '#38bdf8',
@@ -11,7 +11,7 @@ const categoryColor: Record<string, string> = {
   Shopping: '#f472b6',
   Health: '#22d3ee',
   Utilities: '#facc15',
-  Salary: '#34d399',
+  Salary: '#22C55E',
   Freelance: '#4ade80',
 };
 

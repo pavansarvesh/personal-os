@@ -14,5 +14,12 @@ class AnalysisType(str, Enum):
 
 class AnalysisResult(BaseModel):
     type: AnalysisType
+
+    title: str | None = None
+    description: str | None = None
+
+    priority: int | None = None
+
+    due_date: datetime | None = None
+
     confidence: float
-    data: dict = {}

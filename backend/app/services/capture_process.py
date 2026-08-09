@@ -1,5 +1,6 @@
 from app.models.capture import Capture, CaptureStatus
 from app.services.capture_analyzer import analyze_capture
+from app.services.capture_executor import execute_analysis
 from sqlmodel import Session
 
 
@@ -10,7 +11,10 @@ def process_capture(
 
     result = analyze_capture(capture)
 
-    print(result)  # temporary, until Gemini/task creation
+    execute_analysis(
+        session=session,
+        result=result,
+    )
 
     capture.status = CaptureStatus.processed
 

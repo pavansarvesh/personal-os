@@ -1,9 +1,9 @@
 # Personal OS
+opencode -s ses_03d1b7317ffeLorV2Grbxs9mQO
 
 > An AI-powered personal operating system that captures information from multiple sources, understands it, prioritizes it, and turns it into actionable tasks and reminders.
 
 ---
-opencode -s ses_03d1b7317ffeLorV2Grbxs9mQO
 # Vision
 
 Personal OS is designed to become a centralized executive assistant that continuously collects information from external sources, extracts meaningful insights using AI, and maintains a live dashboard of everything that requires attention.
@@ -60,6 +60,17 @@ Structured Outputs
 ├── Deadlines
 ├── Events
 └── Dashboard
+
+        │
+        ▼
+
+Frontend (Next.js)
+│
+├── Bento Dashboard
+├── Finance Tracker
+├── Inbox
+├── Tasks
+└── Projects
 ```
 
 ---
@@ -80,6 +91,15 @@ Structured Outputs
 * Baileys
 * Axios
 * dotenv
+
+## Frontend
+
+* Next.js 14 (App Router)
+* TypeScript
+* Tailwind CSS
+* Recharts
+* lucide-react
+* pnpm workspace
 
 ## Database
 
@@ -153,6 +173,52 @@ Future sources:
 * Browser
 * LinkedIn
 * Calendar
+
+---
+
+# Frontend
+
+Next.js dashboard UI with a dark, terminal-inspired bento grid design.
+
+Currently uses **mock data** (`frontend/lib/mock-data.ts`, `frontend/lib/finance-data.ts`) — the API integration layer is intentionally not wired up yet.
+
+## Pages
+
+| Route | Description |
+| ----- | ----------- |
+| `/` | Bento dashboard: stat cards, task activity chart, priority mix, capture sources, critical tasks, AI-ranked next actions, inbox preview, and a finance overview |
+| `/inbox` | Capture inbox — incoming messages grouped by status (inbox / processed / archived) |
+| `/tasks` | Task list with status filters (All / Active / Completed / Archived) and search |
+| `/projects` | Project cards with progress bars, status badges, and deadlines |
+| `/finance` | Monthly finance tracker — balance, income vs expenses, cashflow, category spending, accounts, and recent transactions with month navigation |
+
+## Dashboard Features
+
+* **Stat cards** — active tasks, overdue, completed today, inbox count
+* **Task Activity** — 7-day created vs completed area chart
+* **Priority Mix** — active tasks by tier (critical / important / normal / low)
+* **Capture Sources** — donut of incoming data by channel
+* **Critical Tasks** — auto-surfaced tasks with priority >= 9
+* **Next Actions** — AI-ranked top 5 tasks
+* **Finance Overview** — balance, income, expenses snapshot with 6-month trend
+
+## Finance Tracker
+
+* **Monthly navigation** — prev/next month selector over 6 months of data
+* **Stat cards** — income, expenses, net saved, savings rate
+* **Income vs Expenses** — 6-month area chart
+* **Monthly Savings** — net cashflow per month (positive bars in green, negative in red)
+* **Spending by Category** — donut breakdown of expenses
+* **Accounts** — checking, savings, UPI, credit card balances
+* **Recent Transactions** — full list with category tags, methods, and relative timestamps
+
+## Design System
+
+* **Orange** `#ff8c42` — primary brand accent (logo, nav, buttons, primary actions)
+* **Green** `#34d399` — success / positive states (AI online, completed, income)
+* Dark bento-grid layout with hover glow effects
+* Monospace numerals (`font-tabular`) and terminal-style typography
+* Priority color coding: red >= 9, amber 7-8, green <= 6
 
 ---
 
@@ -292,6 +358,12 @@ connectors/
             client.ts
             config.ts
             index.ts
+
+frontend/
+    app/
+    components/
+    lib/
+    public/
 
 README.md
 ```
@@ -505,6 +577,34 @@ Subsequent launches will automatically reconnect using the saved session.
 
 ---
 
+# Frontend Setup
+
+From the repository root, install the frontend dependencies:
+
+```bash
+pnpm install --filter frontend
+```
+
+Start the dev server:
+
+```bash
+pnpm --filter frontend dev
+```
+
+Frontend will be available at:
+
+```
+http://localhost:3000
+```
+
+Build a production bundle:
+
+```bash
+pnpm --filter frontend build
+```
+
+---
+
 # Running the Project
 
 Start the backend first.
@@ -527,6 +627,14 @@ cd connectors/whatsapp
 pnpm tsx src/index.ts
 ```
 
+Open a third terminal.
+
+Start the frontend.
+
+```bash
+pnpm --filter frontend dev
+```
+
 If everything is working correctly you should see:
 
 Backend
@@ -542,6 +650,43 @@ Connector
 
 ✅ Connected
 ```
+
+Frontend
+
+```
+▲ Next.js 14.2.35
+   Local:        http://localhost:3000
+```
+
+---
+
+# Docker
+
+The project is fully containerized via `docker-compose.yml` with three services.
+
+| Service   | Container             | Port | Build                                  |
+| --------- | --------------------- | ---- | -------------------------------------- |
+| backend   | `personalos_backend`  | 8000 | `./backend` (Dockerfile)               |
+| frontend  | `personalos_frontend` | 3000 | `frontend/Dockerfile` (multi-stage)    |
+| whatsapp  | `personalos_whatsapp` | -    | `connectors/whatsapp/Dockerfile`       |
+
+Bring up the whole stack:
+
+```bash
+docker compose up --build
+```
+
+Or run a single service:
+
+```bash
+docker compose up frontend
+```
+
+Notes:
+
+* The `frontend` service depends on `backend` and exposes port `3000`.
+* The frontend Dockerfile is multi-stage (deps → build → runner) and uses Next.js `output: 'standalone'` for a minimal production image.
+* The frontend currently renders mock data; no `env_file` is required.
 
 ---
 
@@ -580,6 +725,26 @@ personalOS/
 │       ├── package.json
 │       └── .env
 │
+├── frontend/
+│   ├── app/
+│   │   ├── finance/
+│   │   ├── inbox/
+│   │   ├── projects/
+│   │   ├── tasks/
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── components/
+│   │   ├── charts/
+│   │   └── ...
+│   ├── lib/
+│   ├── public/
+│   ├── Dockerfile
+│   ├── next.config.mjs
+│   ├── tailwind.config.ts
+│   └── package.json
+│
+├── docker-compose.yml
+├── pnpm-workspace.yaml
 └── README.md
 ```
 
@@ -593,6 +758,7 @@ personalOS/
 4. Store messages as Captures.
 5. Process Captures using Gemini.
 6. Create Tasks, Reminders, or Dashboard items.
+7. View everything on the frontend dashboard.
 
 ---
 
@@ -609,6 +775,10 @@ personalOS/
 | WhatsApp Authentication   | ✅      |
 | WhatsApp Message Receiver | ✅      |
 | Capture Pipeline          | ✅      |
+| Frontend Bento Dashboard  | ✅      |
+| Frontend Finance Tracker  | ✅      |
+| Docker Compose (3 services) | ✅     |
+| Frontend ↔ Backend Wiring | 🚧     |
 | AI Extraction             | 🚧     |
 | Automatic Task Creation   | 🚧     |
 | Dashboard Intelligence    | 🚧     |
