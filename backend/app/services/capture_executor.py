@@ -1,5 +1,9 @@
+from datetime import timezone
+
+from app.models.reminder import ReminderCreate
 from app.models.task import TaskCreate
 from app.schemas.analysis import AnalysisResult, AnalysisType
+from app.services.reminder_service import create_reminder
 from app.services.task_service import create_task
 from sqlmodel import Session
 
@@ -16,6 +20,25 @@ def execute_analysis(session: Session, result: AnalysisResult):
             )
 
             create_task(session, task)
+
+        case AnalysisType.reminder:
+            if result.due_date is None:
+                print("Reminder has no remind_at, skipping")
+                return
+
+            remind_at = result.due_date
+
+            if remind_at.tzinfo is None:
+                raise ValueError(
+                    "AI returned a reminder time without timezone information"
+                )
+
+            reminder = ReminderCreate(
+                title=result.title,
+                remind_at=remind_at.astimezone(timezone.utc),
+            )
+
+            create_reminder(session, reminder)
 
         case AnalysisType.ignore:
             return

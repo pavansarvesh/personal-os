@@ -9,16 +9,16 @@ services:
     env_file:
       - ./backend/.env
 
-  frontend:
-    build:
-      context: .
-      dockerfile: frontend/Dockerfile
-    container_name: personalos_frontend
-    restart: unless-stopped
-    ports:
-      - "3000:3000"
-    depends_on:
-      - backend
+  # frontend:
+  #   build:
+  #     context: .
+  #     dockerfile: frontend/Dockerfile
+  #   container_name: personalos_frontend
+  #   restart: unless-stopped
+  #   ports:
+  #     - "3000:3000"
+  #   depends_on:
+  #     - backend
 
   whatsapp:
     build:
@@ -34,3 +34,15 @@ services:
       - backend
     volumes:
       - ./connectors/whatsapp/auth:/app/auth
+
+
+  discord:
+    build:
+      context: ./connectors/discord
+      dockerfile: Dockerfile
+    container_name: personalos-discord
+    restart: unless-stopped
+    env_file:
+      - ./connectors/discord/.env
+    depends_on:
+      - backend

@@ -13,7 +13,9 @@ class AICaptureAnalyzer:
     def analyze(self, capture: Capture) -> AnalysisResult:
 
         # use India Standard Time
-        today = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%Y-%m-%d")
+        now_ist = datetime.now(ZoneInfo("Asia/Kolkata"))
+        today = now_ist.strftime("%Y-%m-%d")
+        current_time = now_ist.isoformat()
         prompt = f"""
 You are Personal OS.
 
@@ -37,11 +39,20 @@ Return ONLY valid JSON matching this schema:
   "due_date": null
 }}
 
-Current date: {today}
+Current date in India: {today}
+Current date and time in India: {current_time}
+Timezone: Asia/Kolkata (IST, UTC+05:30).
 
-Resolve all relative dates using the current date.
+Resolve all relative dates and times using the current date and time in India.
 
-Extract due_date.
+For reminders:
+- Interpret times such as "7 PM" as 7 PM IST.
+- Resolve relative dates such as "tomorrow" using the Indian calendar.
+- Return due_date as an ISO 8601 datetime with the correct UTC offset (+05:30).
+- Example: 2026-10-23 7:00 PM IST must be returned as
+  "2026-10-23T19:00:00+05:30".
+- Never interpret an unspecified timezone as UTC.
+- If the message contains a recognizable reminder time, do not return null.
 
 If the message says:
 
