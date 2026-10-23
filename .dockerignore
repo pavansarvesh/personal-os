@@ -2,6 +2,8 @@
 **/.pnpm-store
 **/.next
 **/frontend/.next
-backend/.venv
+.venv/
 .git
 .DS_Store
+__pycache__/
+*.pyc

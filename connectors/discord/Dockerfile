@@ -2,15 +2,18 @@
 FROM python:3.12-slim
 
 ENV PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1
+    PYTHONDONTWRITEBYTECODE=1 \
+    UV_PROJECT_ENVIRONMENT=/app/.venv
 
 WORKDIR /app
 
-COPY pyproject.toml uv.lock* ./
+RUN pip install --no-cache-dir uv
 
-RUN pip install --no-cache-dir uv \
-    && uv sync --no-dev --no-install-project
+COPY pyproject.toml uv.lock ./
 
-COPY . .
+RUN uv sync --frozen --no-dev --no-install-project
 
-CMD ["uv", "run", "--no-sync", "python", "discord_bot.py"]
+COPY discord_bot.py .
+COPY send_test_notification.py .
+
+CMD ["/app/.venv/bin/python", "discord_bot.py"]

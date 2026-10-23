@@ -1,3 +1,4 @@
+
 services:
   backend:
     build:
@@ -35,7 +36,6 @@ services:
     volumes:
       - ./connectors/whatsapp/auth:/app/auth
 
-
   discord:
     build:
       context: ./connectors/discord
@@ -44,5 +44,7 @@ services:
     restart: unless-stopped
     env_file:
       - ./connectors/discord/.env
+    environment:
+      BACKEND_URL: http://backend:8000/api/v1
     depends_on:
       - backend
